@@ -1,0 +1,41 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Контур • Night Shift</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091322;color:#f4f4ed;font:16px/1.5 system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;background-image:radial-gradient(ellipse at 70% 40%,#143345,transparent 65%)}
+main{width:min(94vw,940px);display:grid;grid-template-columns:37% 1fr;gap:7%;align-items:center;padding:32px 0}
+small,header,footer{font:bold 12px monospace;letter-spacing:1.6px;color:#65e8c1}h1{font-size:clamp(38px,6vw,78px);letter-spacing:-.06em;line-height:1;margin:20px 0}p{color:#bbcad5}button{font:inherit;font-weight:650;border:1px solid #385163;border-radius:9px;padding:10px 15px;color:inherit;background:#132638;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:#65e8c1}button:focus-visible{outline:3px solid #ffc06d;z-index:2}button.primary{background:#65e8c1;color:#081d28;border-color:transparent}strong{color:#ffbd6d}header,footer{display:flex;justify-content:space-between;align-items:center;gap:6px;letter-spacing:1px}footer{color:#94aabc}#board{display:grid;gap:4px;padding:7px;border-radius:16px;background:#07101d;margin:15px 0;aspect-ratio:1}#board button{position:relative;padding:0;min-width:0;background:#142639;border:1px solid #243b4c;color:#60788a}#board button.on{background:#153c42;color:#60f2c7}#board button:hover{border-color:#f5bd6f}svg{display:block;width:100%;height:100%;position:absolute;inset:0}.on svg{filter:drop-shadow(0 0 4px #4cdac34d)}#msg{min-height:3em;font-weight:600;color:#eef6fa}#next{margin-right:6px}#area{color:#ffbf72}section{position:relative}#end{position:absolute;inset:38% 5% auto;text-align:center;background:#081728f5;border:1px solid #65e8c1;border-radius:12px;padding:19px;font-weight:bold;pointer-events:none}
+@media(max-width:730px){main{grid-template-columns:1fr;gap:16px;width:min(92vw,480px);padding:16px 0}h1{margin:6px 0}p{margin:8px 0;font-size:14px}small,footer,header{font-size:11px}#msg{min-height:0}#board{margin:9px 0}}
+</style>
+<main><article><small>◉ &nbsp; NIGHT SHIFT / СЕТЬ 01</small><h1>Контур</h1>
+<p>После грозы город погас. Подключи все узлы к <strong>жёлтой подстанции</strong> за отведённое число ходов. Восстанови три района за смену.</p>
+<p>Нажми на плитку, чтобы повернуть её на 90° по часовой стрелке. Клавиши со стрелками перемещают фокус, пробел поворачивает плитку.</p>
+<p id="msg" role="status"></p><button id="next" class="primary" hidden>Дальше</button><button id="reset">Заново</button></article>
+<section><header><span id="area"></span><span id="left"></span></header><div id="board" aria-label="Городская сеть"></div><footer><span id="count"></span><span id="round"></span></footer><div id="end" hidden></div></section></main>
+<script>
+const $=id=>document.getElementById(id),grid=$('board'),next=$('next'),rot=m=>(m<<1&15)|(m>>3),names=['Порт','Северный','Центр'];
+let level=0,n,tiles,initial,source,limit,moves,done,score=0;
+function neighbor(i,d){let x=i%n+[0,1,0,-1][d],y=Math.floor(i/n)+[-1,0,1,0][d];return x<0||y<0||x>=n||y>=n?-1:y*n+x}
+function power(a){let seen=new Set([source]);for(let i of seen)for(let d=0;d<4;d++){let j=neighbor(i,d);if(j>=0&&(a[i]&1<<d)&&(a[j]&1<<((d+2)%4)))seen.add(j)}return seen}
+function create(){
+ n=4+level;source=Math.floor(n/2)*n+Math.floor(n/2);
+ let solution=Array(n*n).fill(0),stack=[source];
+ while(stack.length){let i=stack.at(-1),ds=[0,1,2,3].filter(d=>solution[neighbor(i,d)]===0&&neighbor(i,d)!==source);
+ if(!ds.length){stack.pop();continue}
+ let d=ds[Math.floor(Math.random()*ds.length)],j=neighbor(i,d);solution[i]|=1<<d;solution[j]|=1<<((d+2)%4);stack.push(j)}
+ do{limit=6-level*2;initial=solution.map(m=>{let v=m;for(let k=Math.floor(Math.random()*4);k>0;k--)v=rot(v);let q=v;while(q!==m){q=rot(q);limit++}return v})}while(power(initial).size===n*n);
+ grid.style.gridTemplateColumns='repeat('+n+',1fr)';grid.replaceChildren();
+ initial.forEach((v,i)=>{let el=document.createElement('button');el.onclick=()=>turn(i);el.onkeydown=e=>{let d=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key);if(d>=0){e.preventDefault();grid.children[neighbor(i,d)]?.focus()}};grid.append(el)});reset()
+}
+function reset(){tiles=initial.slice();moves=0;done=false;render()}
+function turn(i){if(done)return;tiles[i]=rot(tiles[i]);moves++;render()}
+function render(){
+ let on=power(tiles),win=on.size===tiles.length;done=win||moves>=limit;
+ $('area').textContent='0'+(level+1)+' / '+names[level].toUpperCase();$('left').textContent='ХОДОВ: '+(limit-moves);$('count').textContent='УЗЛЫ: '+on.size+' / '+tiles.length;$('round').textContent='РАЙОН '+(level+1)+' ИЗ 3';
+ tiles.forEach((v,i)=>{let b=grid.children[i],path='',dirs=[];for(let d=0;d<4;d++)if(v&1<<d){path+='M50 50L'+['50 0','100 50','50 100','0 50'][d];dirs.push(['верх','право','низ','лево'][d])}
+ b.className=on.has(i)?'on':'';b.setAttribute('aria-label',(i===source?'Подстанция ':'Узел ')+(i+1)+', '+dirs.join(', ')+(on.has(i)?', включён':', выключен'));b.innerHTML='<svg viewBox="0 0 100 100"><path d="'+path+'" stroke="currentColor" stroke-width="8" fill="none"/><circle cx="50" cy="50" r="'+(i===source?18:10)+'" fill="#102337" stroke="'+(i===source?'#ffbf72':'currentColor')+'" stroke-width="6"/>'+(i===source?'<path fill="#ffbf72" d="M53 36L41 52H49L47 64L59 47H52Z"/>':'')+'</svg>'});
+ next.hidden=!win;next.textContent=level===2?'Новая смена':'Следующий район';$('end').hidden=!done;$('end').textContent=win?(level===2?'Город снова светится!':'Район подключён'):'Ходы закончились';
+ $('msg').textContent=win?(level===2?'Смена завершена. Всего ходов: '+(score+moves):'Сеть восстановлена. Ходов: '+moves):(done?'Попробуй ещё раз на том же поле.':'Бирюзовые линии уже под напряжением.');
+ $('reset').textContent='Район заново';if(done)(win?next:$('reset')).focus()
+}
+$('reset').onclick=reset;next.onclick=()=>{score+=moves;level=(level+1)%3;if(!level)score=0;create();grid.children[0].focus()};create()
+</script></html>
