@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NIGHT SHIFT — v0.43-dev P1.3 playtest</title>
+<style>html{background:#080f18;color:#eee;font:16px system-ui}body{display:grid;place-items:center;min-height:100vh;margin:0}main{max-width:28rem;padding:24px}h1{color:#ffc556}p{color:#d8e6e9}</style>
+<main><h1>NIGHT SHIFT — P1.3 playtest</h1><p id="status">Загрузка отдельной тестовой версии v0.43-dev…</p></main>
+<script>
+(async()=>{try{
+ const names=["game-0.bin","game-1.bin","game-2.bin","game-3.bin"];
+ const parts=await Promise.all(names.map(async n=>{const r=await fetch(n);if(!r.ok)throw Error(n+': '+r.status);return r.arrayBuffer()}));
+ const bytes=await new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+ if(digest!=='f33b3da503d3f111d8c23748fbe955d1a94cc8e1840308b4bf1673497bc6a82c')throw Error('Неверная контрольная сумма сборки');
+ const game=new TextDecoder().decode(bytes);
+ document.open();document.write(game);document.close();
+}catch(e){document.getElementById('status').textContent='Не удалось загрузить игру: '+e.message+'. Обновите страницу.';}})();
+</script></html>
