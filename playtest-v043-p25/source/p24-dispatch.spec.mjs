@@ -1,0 +1,28 @@
+import {test,expect} from '@playwright/test';
+import {pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+const url=pathToFileURL(resolve('NIGHT_SHIFT_City.html')).href;
+test.setTimeout(90000);
+for(const [width,height] of [[1363,936],[1280,720]])test('dispatch dock and keyboard crew selection '+width+'x'+height,async({page})=>{
+ await page.setViewportSize({width,height});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(url);await expect(page.locator('.intro-steps li')).toHaveCount(3);await expect(page.locator('.intro-goal')).toContainText('5 из 8');await page.locator('.intro-guide summary').click();await expect(page.locator('.intro-guide')).toContainText('Резерв питания за $200');await page.locator('#start').click();await page.locator('#pause').click();await page.locator('#call-0').focus();await page.keyboard.press('Enter');
+ await expect(page.locator('#call-title')).toBeFocused();
+ const call=page.locator('aside.callout'), body=call.locator('.call-body'), actions=call.locator('.call-actions');
+ const bb=await body.boundingBox(), ab=await actions.boundingBox(), dock=await page.locator('#map-dock').boundingBox(), nav=await page.locator('nav').boundingBox(), crew=await page.locator('#crew-status').boundingBox();
+ expect(bb.y+bb.height).toBeLessThanOrEqual(ab.y+1);expect(crew.y+crew.height).toBeLessThan(nav.y);expect(dock.x+dock.width).toBeLessThan((await call.boundingBox()).x);
+ const timer=await page.locator('#status').innerText();
+ await page.locator('#leader-2').focus();await page.keyboard.press('Space');await expect(page.locator('#leader-2')).toBeFocused();await expect(page.locator('#leader-2')).toHaveAttribute('aria-pressed','true');
+ await page.locator('#partner-0').focus();await page.keyboard.press('Space');await expect(page.locator('#partner-0')).toBeFocused();await expect(page.locator('#partner-0')).toHaveAttribute('aria-pressed','true');
+ await expect(call.locator('.dispatch-confirm')).toContainText('Вера + Антон');
+ await expect(call.locator('.forecast')).toContainText('Ориентир освобождения экипажа');
+ await expect(call.locator('.deadline')).toContainText('медик');
+ await expect(call).not.toContainText('Причина:');
+ await page.locator('#context-jump').click();await expect(page.locator('#call-context')).toBeFocused();await expect(page.locator('#call-context')).toContainText('Готовность клиники сейчас');
+ expect(await body.evaluate(e=>e.scrollTop)).toBeGreaterThan(0);
+ await page.locator('#close').click();await expect(page.locator('#call-0')).toBeFocused();await expect(page.locator('#status')).toHaveText(timer);
+ await page.keyboard.press('Enter');await expect(page.locator('#leader-2')).toHaveAttribute('aria-pressed','true');await expect(page.locator('#partner-0')).toHaveAttribute('aria-pressed','true');
+ await page.locator('#call-title').focus();await page.screenshot({path:'P2.4-dispatch_'+width+'x'+height+'.png'});
+ await body.evaluate(e=>e.scrollTop=e.scrollHeight);
+ const footerHit=await page.locator('#send').evaluate(e=>{let r=e.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===e});expect(footerHit).toBe(true);
+ await page.locator('#send').click();await expect(page.locator('#call-0')).toHaveCount(0);await expect(page.locator('#crew-status')).toContainText('Вера');await expect(page.locator('#crew-status')).toContainText('в пути');await expect(page.locator('#status')).toHaveText(timer);await page.locator('#track').click();await page.locator('#plus').click();await page.locator('#minus').click();await page.locator('#home').click();expect(errors).toEqual([]);
+});
