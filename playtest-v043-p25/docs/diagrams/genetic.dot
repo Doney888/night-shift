@@ -1,0 +1,21 @@
+digraph G {
+ graph [rankdir=TB,splines=ortho,nodesep=.4,ranksep=.38,bgcolor="white",pad=.2,fontname="DejaVu Sans",labelloc=t,label="4.3 — Генетическая лаборатория"];
+ node [fontname="DejaVu Sans",fontsize=12,shape=box,margin=".15,.10"];edge [fontname="DejaVu Sans",fontsize=10];
+ start [shape=oval,label="Начало"];
+ input [shape=parallelogram,label="6 чипов, поколение;\nвыбор двух родителей и весов"];
+ valid [shape=diamond,label="Родители и веса\nдопустимы?"];
+ fix [shape=parallelogram,label="Сообщение, исправление"];
+ cross [label="Три потомка: скрещивание,\nодна мутация"];
+ init [label="9 кандидатов; i=1"];
+ trial [label="Испытания m=1,2,3\nдля кандидата i"];
+ solve [shape=record,label=" | Беллман (4.2) | "];
+ grade [label="S,T,H; F=wS·S+wT·T+wH·H; i=i+1"];
+ next [shape=diamond,label="i ≤ 9?"];
+ select [shape=parallelogram,label="Игрок выбирает архив и установки"];
+ check [shape=diamond,label="6 ID; 3 разных\nиз архива?"];
+ out [shape=parallelogram,label="Архив и 3 установки"];
+ stop [shape=oval,label="Конец"];
+ start->input->valid;valid->cross [xlabel="Да"];valid->fix [xlabel="Нет"];fix->input [constraint=false];
+ cross->init->trial->solve->grade->next;next->trial [xlabel="Да",constraint=false];next->select [xlabel="Нет"];
+ select->check;check->select [xlabel="Нет",constraint=false];check->out [xlabel="Да"];out->stop;
+}

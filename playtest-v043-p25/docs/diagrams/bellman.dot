@@ -1,0 +1,21 @@
+digraph G {
+ graph [rankdir=TB,splines=ortho,nodesep=.5,ranksep=.42,bgcolor="white",pad=.2,fontname="DejaVu Sans",labelloc=t,label="4.2 — Двухэтапный Беллман"];
+ node [fontname="DejaVu Sans",fontsize=12,shape=box,margin=".14,.1"];edge [fontname="DejaVu Sans",fontsize=10];
+ start [shape=oval,label="Начало"];
+ input [shape=parallelogram,label="g, p, состав, профиль, причина"];
+ valid [shape=diamond,label="Корректный\nчип?"];
+ error [shape=parallelogram,label="Ошибка валидации"];
+ clamp [label="Ограничить p диапазоном [0;1]\nq=35+30I"];
+ terminal [label="V₂(сбой)=max(90,q)\nV₂(атака)=max(0,q)"];
+ d [label="D=pV₂(сбой)+(1−p)V₂(атака)−c"];
+ choice [shape=diamond,label="D > 60+10⁻⁹?"];
+ reset [label="b=0: сброс\nзащита 60"];
+ cause [shape=diamond,label="Сбой?"];
+ repair [label="b=1: калибровка\nзащита 90"];
+ isolate [label="b=1: изоляция\nзащита q"];
+ time [label="Нагрев, перегрев, время работы"];
+ out [shape=parallelogram,label="D, действие, протокол,\nзащита, время, перегрев"];
+ stop [shape=oval,label="Конец"];
+ start->input->valid; valid->clamp [xlabel="Да"];valid->error [xlabel="Нет"];error->stop;
+ clamp->terminal->d->choice; choice->reset [xlabel="Нет"];choice->cause [xlabel="Да"];cause->repair [xlabel="Да"];cause->isolate [xlabel="Нет"];reset->time;repair->time;isolate->time;time->out->stop;
+}

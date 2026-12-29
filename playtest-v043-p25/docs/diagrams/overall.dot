@@ -1,0 +1,27 @@
+digraph G {
+ graph [rankdir=TB, splines=ortho, nodesep=.4, ranksep=.38, bgcolor="white", pad=.2, fontname="DejaVu Sans", labelloc=t, label="NIGHT SHIFT — общая схема P2.5"];
+ node [fontname="DejaVu Sans",fontsize=12,shape=box,margin=".16,.10"];
+ edge [fontname="DejaVu Sans",fontsize=10];
+ start [shape=oval,label="Начало"];
+ input [shape=parallelogram,label="Сценарий, персонал, архив"];
+ init [label="Инициализация смены"];
+ active [shape=diamond,label="Смена\nзавершена?"];
+ choose [shape=parallelogram,label="Действие игрока / ход времени"];
+ valid [shape=diamond,label="Допустимая\nотправка?"];
+ solve [shape=record,label=" | Беллман (4.2) | "];
+ state [label="Движение, результат,\nизменение состояния"];
+ advance [label="Уточнение, отказ, ожидание\nили отклонение недопустимой отправки"];
+ finish [shape=diamond,label="Победа и есть\nследующая смена?"];
+ ga [shape=record,label=" | ГА (4.3) | "];
+ out [shape=parallelogram,label="Итог кампании"];
+ stop [shape=oval,label="Конец"];
+ start->input->init->active;
+ active->finish [xlabel="Да"];
+ active->choose [xlabel="Нет"];
+ choose->valid;
+ valid->solve [xlabel="Да"]; valid->advance [xlabel="Нет"];
+ solve->state; advance->state;
+ state->active [constraint=false];
+ finish->ga [xlabel="Да"]; ga->init [constraint=false];
+ finish->out [xlabel="Нет"];out->stop;
+}
