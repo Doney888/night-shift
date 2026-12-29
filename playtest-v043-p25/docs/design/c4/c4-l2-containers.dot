@@ -1,0 +1,15 @@
+digraph C4 {
+ graph [rankdir=TB, bgcolor="white", fontname="DejaVu Sans", fontsize=18, labelloc=t, label="C4 · Уровень 2. Контейнеры NIGHT SHIFT (P2.5)\nЕдинственный исполняемый контейнер, статика доставляется через HTTPS", pad=0.32, nodesep=0.70, ranksep=0.70, compound=true];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#245581", penwidth=1.4, margin="0.22,0.12"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#536575", arrowsize=0.72, penwidth=1.35];
+ users [fillcolor="#154D76",fontcolor=white,label="Игрок / преподаватель\n[Person]\nОбычный настольный браузер"];
+ subgraph cluster_ns {
+  label="NIGHT SHIFT [System]"; labeljust="l"; fontname="DejaVu Sans"; fontsize=13; style="rounded,dashed"; color="#245581"; penwidth=1.65; margin=20;
+  app [fillcolor="#DBEAF3",label="Клиентское веб-приложение\n[Container: HTML, CSS, JS / TypeScript, Phaser]\nОдин собранный index.html\nСимуляция, интерфейс, карта, лаборатория\nСостояние Shift, архив и назначения — в памяти"];
+ }
+ host [fillcolor="#F1F1F1",color="#78818A",label="GitHub Pages\n[Внешняя инфраструктура статической доставки]\nОтдаёт неизменяемые файлы версии P2.5\nНе исполняет алгоритмы"];
+ users -> app [label="Клики, клавиши, отображение\n[DOM / браузерный UI]"];
+ app -> host [dir=forward,label="Браузер загружает index.html при открытии\n[HTTPS GET / ответ HTML]\nЛокальный запуск: файл, без сети"];
+ legend [shape=plaintext, style="", fontcolor="#354452", fontsize=10, label="Внутри HTML находятся bundle JavaScript, CSS, карта (data URI) и библиотека Phaser.\nНет backend, базы данных, регистрации и передачи игровых результатов на сервер.\nГраница показывает один контейнер, а не разные процессы для отдельных модулей."];
+ host -> legend [style=invis];
+}

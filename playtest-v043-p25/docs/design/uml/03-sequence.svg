@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="2400" viewBox="0 0 1860 2400">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M 0 0 L 9 4 L 0 8" fill="none" stroke="#334155" stroke-width="1.3"/></marker></defs>
+<rect x="0" y="0" width="1860" height="2400" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="930.0" y="44" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="700" fill="#1e293b">
+<tspan x="930.0" dy="0">UML 03 · Диаграмма последовательности</tspan>
+</text>
+<text x="930.0" y="80" text-anchor="middle" font-family="DejaVu Sans" font-size="20" font-weight="400" fill="#1e293b">
+<tspan x="930.0" dy="0">Система NIGHT SHIFT — одна смена, лаборатория и переход на новый день</tspan>
+</text>
+<rect x="6" y="110" width="238" height="70" rx="5" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+<text x="125" y="137" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="700" fill="#1e293b">
+<tspan x="125" dy="0">«actor» Игрок</tspan>
+<tspan x="125" dy="22">(диспетчер)</tspan>
+</text>
+<line x1="125" y1="180" x2="125" y2="2320" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" />
+<rect x="321" y="110" width="238" height="70" rx="5" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+<text x="440" y="137" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="700" fill="#1e293b">
+<tspan x="440" dy="0">main.ts</tspan>
+<tspan x="440" dy="22">UI / City.update()</tspan>
+</text>
+<line x1="440" y1="180" x2="440" y2="2320" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" />
+<rect x="626" y="110" width="238" height="70" rx="5" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+<text x="745" y="137" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="700" fill="#1e293b">
+<tspan x="745" dy="0">shift: Shift</tspan>
+<tspan x="745" dy="22">engine.ts</tspan>
+</text>
+<line x1="745" y1="180" x2="745" y2="2320" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" />
+<rect x="931" y="110" width="238" height="70" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="1050" y="137" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="700" fill="#1e293b">
+<tspan x="1050" dy="0">roads.ts</tspan>
+<tspan x="1050" dy="22">маршруты</tspan>
+</text>
+<line x1="1050" y1="180" x2="1050" y2="2320" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" />
+<rect x="1231" y="110" width="238" height="70" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="1350" y="137" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="700" fill="#1e293b">
+<tspan x="1350" dy="0">lab.ts</tspan>
+<tspan x="1350" dy="22">вычисления</tspan>
+</text>
+<line x1="1350" y1="180" x2="1350" y2="2320" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" />
+<rect x="1546" y="110" width="238" height="70" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="1665" y="137" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="700" fill="#1e293b">
+<tspan x="1665" dy="0">labUI.ts</tspan>
+<tspan x="1665" dy="22">openLab()</tspan>
+</text>
+<line x1="1665" y1="180" x2="1665" y2="2320" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" />
+<line x1="125" y1="215" x2="440" y2="215" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="282.5" y="206" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="282.5" dy="0">Начать игру / смену</tspan>
+</text>
+<line x1="440" y1="265" x2="745" y2="265" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="592.5" y="256" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="592.5" dy="0">begin() → new Shift(...)</tspan>
+</text>
+<line x1="745" y1="307" x2="440" y2="307" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="592.5" y="298" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="592.5" dy="0">Начальное состояние</tspan>
+</text>
+<rect x="35" y="329" width="1783" height="1039" rx="0" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+<path d="M 35 329 h 125 l -17 23 h -108 z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="44" y="346" text-anchor="start" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#1e293b">
+<tspan x="44" dy="0">loop</tspan>
+</text>
+<text x="173" y="346" text-anchor="start" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#475569">
+<tspan x="173" dy="0">[смена активна: !finished] · FR-01…FR-06</tspan>
+</text>
+<line x1="440" y1="390" x2="745" y2="390" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="592.5" y="381" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="592.5" dy="0">tick(Δt) [!paused]</tspan>
+</text>
+<line x1="745" y1="434" x2="440" y2="434" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="592.5" y="425" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="592.5" dy="0">Открытые заявки / доступность</tspan>
+</text>
+<line x1="440" y1="478" x2="125" y2="478" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="282.5" y="469" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="282.5" dy="0">Входящие заявки [FR-01]</tspan>
+</text>
+<rect x="65" y="500" width="1725" height="108" rx="0" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+<path d="M 65 500 h 115 l -17 23 h -98 z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="74" y="517" text-anchor="start" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#1e293b">
+<tspan x="74" dy="0">opt</tspan>
+</text>
+<text x="193" y="517" text-anchor="start" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#475569">
+<tspan x="193" dy="0">[игрок открыл доступную заявку]</tspan>
+</text>
+<line x1="125" y1="554" x2="440" y2="554" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="282.5" y="545" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="282.5" dy="0">openCall(id); пауза</tspan>
+</text>
+<line x1="440" y1="591" x2="125" y2="591" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="282.5" y="582" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="282.5" dy="0">Карточка, p, сроки</tspan>
+</text>
+<rect x="65" y="625" width="1725" height="135" rx="0" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+<path d="M 65 625 h 115 l -17 23 h -98 z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="74" y="642" text-anchor="start" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#1e293b">
+<tspan x="74" dy="0">opt</tspan>
+</text>
+<text x="193" y="642" text-anchor="start" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#475569">
+<tspan x="193" dy="0">[игрок уточняет p] · FR-03</tspan>
+</text>
+<line x1="125" y1="672" x2="440" y2="672" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="282.5" y="663" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="282.5" dy="0">Уточнить симптомы</tspan>
+</text>
+<line x1="440" y1="709" x2="745" y2="709" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="592.5" y="700" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="592.5" dy="0">ask(id) → tick(стоимость)</tspan>
+</text>
+<line x1="745" y1="744" x2="440" y2="744" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="592.5" y="735" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="592.5" dy="0">p обновлено, если ещё open</tspan>
+</text>
+<line x1="125" y1="797" x2="440" y2="797" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="282.5" y="788" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="282.5" dy="0">Выбрать ведущего / напарника</tspan>
+</text>
+<line x1="440" y1="839" x2="745" y2="839" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="592.5" y="830" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="592.5" dy="0">preview(id, person)</tspan>
+</text>
+<line x1="745" y1="881" x2="1050" y2="881" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="897.5" y="872" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="897.5" dy="0">route(from, to)</tspan>
+</text>
+<line x1="1050" y1="921" x2="745" y2="921" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="897.5" y="912" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="897.5" dy="0">Маршрут и длина</tspan>
+</text>
+<line x1="440" y1="961" x2="125" y2="961" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="282.5" y="952" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="282.5" dy="0">ETA / условный прогноз [FR-02]</tspan>
+</text>
+<rect x="65" y="981" width="1725" height="219" rx="0" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+<path d="M 65 981 h 115 l -17 23 h -98 z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="74" y="998" text-anchor="start" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#1e293b">
+<tspan x="74" dy="0">alt</tspan>
+</text>
+<text x="193" y="998" text-anchor="start" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#475569">
+<tspan x="193" dy="0">[отправка допустима]</tspan>
+</text>
+<line x1="65" y1="1108" x2="1790" y2="1108" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" />
+<text x="75" y="1130" text-anchor="start" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#475569">
+<tspan x="75" dy="0">[отказ / недопустимая отправка / ожидание]</tspan>
+</text>
+<line x1="125" y1="1024" x2="440" y2="1024" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="282.5" y="1015" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="282.5" dy="0">Отправить</tspan>
+</text>
+<line x1="440" y1="1064" x2="745" y2="1064" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="592.5" y="1055" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="592.5" dy="0">send(id, leader, partner)</tspan>
+</text>
+<line x1="745" y1="1092" x2="1350" y2="1092" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="1047.5" y="1083" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="1047.5" dy="0">solve(chip, p, причина, состав) [FR-04]</tspan>
+</text>
+<line x1="125" y1="1160" x2="440" y2="1160" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="282.5" y="1151" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="282.5" dy="0">Отказать / остаться на карте</tspan>
+</text>
+<line x1="440" y1="1188" x2="745" y2="1188" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="592.5" y="1179" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="592.5" dy="0">decline(id) / нет отправки</tspan>
+</text>
+<line x1="440" y1="1233" x2="745" y2="1233" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="592.5" y="1224" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="592.5" dy="0">tick(Δt): путь → работа → complete()</tspan>
+</text>
+<line x1="745" y1="1277" x2="440" y2="1277" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="592.5" y="1268" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="592.5" dy="0">Исход, results, log, check(), finished</tspan>
+</text>
+<line x1="125" y1="1335" x2="440" y2="1335" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="282.5" y="1326" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="282.5" dy="0">Журнал [опционально] · FR-05</tspan>
+</text>
+<line x1="440" y1="1358" x2="125" y2="1358" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="282.5" y="1349" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="282.5" dy="0">Результаты и log</tspan>
+</text>
+<line x1="440" y1="1397" x2="125" y2="1397" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="282.5" y="1388" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="282.5" dy="0">Отчёт при finished [FR-06]</tspan>
+</text>
+<rect x="35" y="1408" width="1783" height="872" rx="0" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+<path d="M 35 1408 h 115 l -17 23 h -98 z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="44" y="1425" text-anchor="start" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#1e293b">
+<tspan x="44" dy="0">alt</tspan>
+</text>
+<text x="163" y="1425" text-anchor="start" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#475569">
+<tspan x="163" dy="0">[!lost и day &lt; 3] · лаборатория</tspan>
+</text>
+<line x1="35" y1="2200" x2="1818" y2="2200" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" />
+<text x="45" y="2222" text-anchor="start" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#475569">
+<tspan x="45" dy="0">[lost или day = 3] · финальный отчёт</tspan>
+</text>
+<line x1="125" y1="1450" x2="440" y2="1450" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="282.5" y="1441" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="282.5" dy="0">В лабораторию</tspan>
+</text>
+<line x1="440" y1="1490" x2="745" y2="1490" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="592.5" y="1481" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="592.5" dy="0">shiftBriefing(day+1,…)</tspan>
+</text>
+<line x1="440" y1="1535" x2="1665" y2="1535" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="1052.5" y="1526" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="1052.5" dy="0">openLab(archive, installed, day, done, results, briefing)</tspan>
+</text>
+<line x1="1665" y1="1580" x2="1350" y2="1580" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="1507.5" y="1571" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="1507.5" dy="0">labTrials(generation)</tspan>
+</text>
+<line x1="125" y1="1625" x2="1665" y2="1625" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="895.0" y="1616" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="895.0" dy="0">Выбрать двух родителей [FR-07]</tspan>
+</text>
+<line x1="1665" y1="1670" x2="1350" y2="1670" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="1507.5" y="1661" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="1507.5" dy="0">offspringDetails(a,b,ids,gen)</tspan>
+</text>
+<line x1="1350" y1="1710" x2="1665" y2="1710" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="1507.5" y="1701" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="1507.5" dy="0">3 потомка + детали мутации</tspan>
+</text>
+<line x1="125" y1="1750" x2="1665" y2="1750" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="895.0" y="1741" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="895.0" dy="0">Выбрать веса; пересчитать</tspan>
+</text>
+<line x1="1665" y1="1795" x2="1350" y2="1795" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="1507.5" y="1786" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="1507.5" dy="0">gradeChip(каждый из 9, trials, weights)</tspan>
+</text>
+<line x1="1350" y1="1835" x2="1665" y2="1835" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="1507.5" y="1826" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="1507.5" dy="0">S, T, H, F и результаты</tspan>
+</text>
+<line x1="1665" y1="1878" x2="125" y2="1878" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="895.0" y="1869" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="895.0" dy="0">Кандидаты, оценки и подробности испытаний</tspan>
+</text>
+<line x1="125" y1="1920" x2="1665" y2="1920" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="895.0" y="1911" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="895.0" dy="0">Выбрать 6 и назначить 3 разных чипа</tspan>
+</text>
+<rect x="65" y="1940" width="1725" height="245" rx="0" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+<path d="M 65 1940 h 115 l -17 23 h -98 z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="74" y="1957" text-anchor="start" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#1e293b">
+<tspan x="74" dy="0">alt</tspan>
+</text>
+<text x="193" y="1957" text-anchor="start" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#475569">
+<tspan x="193" dy="0">[canSave() = true] · FR-08</tspan>
+</text>
+<line x1="65" y1="2110" x2="1790" y2="2110" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" />
+<text x="75" y="2132" text-anchor="start" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#475569">
+<tspan x="75" dy="0">[невалидный выбор] · остаёмся в лаборатории</tspan>
+</text>
+<line x1="125" y1="1986" x2="1665" y2="1986" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="895.0" y="1977" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="895.0" dy="0">Сохранить и начать новый день</tspan>
+</text>
+<line x1="1665" y1="2033" x2="440" y2="2033" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="1052.5" y="2024" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="1052.5" dy="0">done(6 чипов, 3 ID)</tspan>
+</text>
+<line x1="440" y1="2080" x2="745" y2="2080" stroke="#334155" stroke-width="1.7"  marker-end="url(#arr)"/>
+<text x="592.5" y="2071" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="592.5" dy="0">day++; begin() → new Shift(...) [FR-09]</tspan>
+</text>
+<line x1="1665" y1="2170" x2="125" y2="2170" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="895.0" y="2161" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="895.0" dy="0">Сообщение об ошибке / сохранение заблокировано</tspan>
+</text>
+<line x1="440" y1="2254" x2="125" y2="2254" stroke="#334155" stroke-width="1.7" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="282.5" y="2245" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b">
+<tspan x="282.5" dy="0">Финальная сводка; лаборатория не открывается</tspan>
+</text>
+<text x="40" y="2355" text-anchor="start" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#475569">
+<tspan x="40" dy="0">Условные ветви сокращены для читаемости; реальная обработка идёт по игровым тикам, не по одному монолитному запросу.</tspan>
+</text>
+</svg>

@@ -1,0 +1,13 @@
+digraph C4 {
+ graph [rankdir=TB, bgcolor="white", fontname="DejaVu Sans", fontsize=18, labelloc=t, label="C4 · Уровень 1. Контекст системы NIGHT SHIFT (P2.5)\nГраница программной системы и её пользователи", pad=0.32, nodesep=0.6, ranksep=0.75];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#245581", penwidth=1.4, margin="0.22,0.12"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#536575", arrowsize=0.72, penwidth=1.35];
+ player [fillcolor="#154D76",fontcolor=white,label="Игрок-диспетчер\n[Person]\nПринимает решения о вызовах,\nэкипажах и чипах"];
+ reviewer [fillcolor="#154D76",fontcolor=white,label="Преподаватель / проверяющий\n[Person]\nОткрывает прототип для проверки\nили наблюдает демонстрацию"];
+ system [fillcolor="#DBEAF3", label="NIGHT SHIFT\n[Software System]\nАвтономная браузерная стратегия:\nдиспетчеризация, Беллман, лаборатория ГА,\nрезультаты трёх смен"];
+ {rank=same;player;reviewer}
+ player -> system [label="Управляет вызовами и лабораторией,\nчитает карту и отчёты\n[браузерный UI]"];
+ reviewer -> system [label="Проверяет игровой цикл через тот же UI,\nбез отдельных полномочий\n[браузерный UI]"];
+ legend [shape=plaintext, style="", fontcolor="#354452", fontsize=10, label="Пользователи внешни по отношению к системе.\nСервер приложений, БД, внешний API и учётные записи отсутствуют."];
+ system -> legend [style=invis];
+}

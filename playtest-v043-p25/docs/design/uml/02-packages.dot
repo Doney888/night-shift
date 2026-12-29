@@ -1,0 +1,21 @@
+digraph Packages {
+ graph [rankdir=TB, bgcolor=white,pad=.45,nodesep=.55,ranksep=.95,fontsize=22,fontname="DejaVu Sans",labelloc=t,label="UML 02 · Диаграмма пакетов (модулей TypeScript)\nИмпорты исходного кода P2.5",splines=polyline];
+ node [shape=folder,style=filled,fillcolor="#F1F5F9",color="#334155",fontname="DejaVu Sans",fontsize=15,margin=".24,.15"];
+ edge [style=dashed,arrowhead=open,arrowsize=.9,color="#475569",fontcolor="#334155",fontsize=12,fontname="DejaVu Sans",penwidth=1.5];
+ main[label="main.ts\nUI · игровой цикл · сессия",fillcolor="#E2E8F0"];
+ labui[label="labUI.ts\nopenLab() · валидация"];
+ eng[label="engine.ts\nShift · заявка · отчёт",fillcolor="#DBEAFE"];
+ narrative[label="narrative.ts\nDispatchAtmosphere"];
+ city[label="cityfx.ts\nотрисовка города"];
+ lab[label="lab.ts\nsolve() · offspringDetails()\ngradeChip()",fillcolor="#DBEAFE"];
+ roads[label="roads.ts\nroute() · nodes · traffic"];
+ phaser[label="«external» Phaser\nграфика / цикл обновления",fillcolor="#FFFFFF"];
+ {rank=same;labui;eng;narrative;city}
+ {rank=same;lab;roads;phaser}
+ main->labui; main->eng; main->narrative; main->city; main->lab; main->roads; main->phaser;
+ labui->lab; eng->lab; eng->roads; city->roads; city->phaser;
+ labui->eng[label="«type»",color="#64748b",constraint=false];
+ narrative->eng[label="«type»",color="#64748b",constraint=false];
+ legend[shape=plaintext,style="",label="Пунктирная стрелка — импорт; «type» — зависимость только по типу.\nПодписано направление от импортирующего модуля к импортируемому.",fontsize=12,fontcolor="#334155"];
+ lab->legend[style=invis]; roads->legend[style=invis]; phaser->legend[style=invis];
+}

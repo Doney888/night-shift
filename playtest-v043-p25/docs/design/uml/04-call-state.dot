@@ -1,0 +1,28 @@
+digraph States {
+ graph[rankdir=TB,bgcolor=white,pad=.4,nodesep=1.10,ranksep=1.15,labelloc=t,label="UML 04 · Диаграмма состояний заявки\nСистема NIGHT SHIFT — Call.status",fontname="DejaVu Sans",fontsize=22,splines=polyline];
+ node[shape=box,style="rounded,filled",fillcolor="#F1F5F9",color="#334155",fontname="DejaVu Sans",fontsize=15,margin=".25,.17"];
+ edge[fontname="DejaVu Sans",fontsize=12,color="#334155",fontcolor="#334155",arrowsize=.8,penwidth=1.3];
+ start[shape=circle,label="",style=filled,fillcolor="#334155",width=.16,height=.16,fixedsize=true];
+ choice[shape=diamond,label="тип / момент\nсоздания",width=1.2,height=.68,fillcolor=white];
+ future[label="future\nОжидает появления"];
+ open[label="open\nДоступна игроку",fillcolor="#DBEAFE"];
+ drive[label="drive\nБригада в пути"];
+ work[label="work\nВыполняется операция"];
+ done[label="done\nВыезд завершён",fillcolor="#D1FAE5"];
+ miss[label="missed\nПропущена",fillcolor="#FEE2E2"];
+ decline[label="declined\nОтказ",fillcolor="#FEE2E2"];
+ end[shape=doublecircle,label="",style=filled,fillcolor="#334155",width=.2,height=.2,fixedsize=true];
+ {rank=same;future;open}
+ {rank=same;drive;miss;decline}
+ start->choice;
+ choice->future[label="[основная, start > 0]"];
+ choice->open[label="[первая основная\nили создан повтор]"];
+ future->open[label="tick(): time ≥ start"];
+ open->open[label="ask(id): p уточнено\n[после затрат времени ещё open]",color="#64748B"];
+ open->drive[label="send(…)\n[бригада свободна,\nприбытие ≤ deadline]"];
+ open->miss[label="tick(): time ≥ deadline\nили закрытие повтора"];
+ open->decline[label="decline(id)"];
+ drive->work[label="tick(): прибыла вся бригада"];
+ work->done[label="tick(): time ≥ finish / complete()\nисход, журнал, освобождение"];
+ done->end; miss->end; decline->end;
+}

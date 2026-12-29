@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="594mm" height="181mm" viewBox="0 0 3640 1050">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#354c64"/></marker><marker id="open" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M1 1 L8 4 L1 7" fill="none" stroke="#64788a" stroke-width="1"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="46.0" font-family="DejaVu Sans" font-size="34" font-weight="bold" text-anchor="start" fill="#182d42"><tspan x="30" dy="0">AS-IS — ручное решение и журнал</tspan></text>
+<text x="30" y="78.0" font-family="DejaVu Sans" font-size="19" font-weight="normal" text-anchor="start" fill="#54708a"><tspan x="30" dy="0">Концептуальная модель до внедрения · НЕ результат обследования реальной организации</tspan></text>
+<rect x="28" y="105" width="3584" height="825" fill="#fff" stroke="#31516d" stroke-width="2.5"/>
+<rect x="28" y="105" width="30" height="825" fill="#dbe9f4" stroke="#31516d" stroke-width="1.5"/>
+<rect x="58" y="105" width="3554" height="735" fill="#f2f7fb" stroke="#9fb4c5" stroke-width="1.8"/>
+<text x="76" y="132.0" font-family="DejaVu Sans" font-size="20" font-weight="bold" text-anchor="start" fill="#24364a"><tspan x="76" dy="0">Игрок (диспетчер)</tspan></text>
+<rect x="58" y="840" width="3554" height="90" fill="#f9fbfc" stroke="#9fb4c5" stroke-width="1.8"/>
+<text x="76" y="867.0" font-family="DejaVu Sans" font-size="20" font-weight="bold" text-anchor="start" fill="#24364a"><tspan x="76" dy="0">Система NIGHT SHIFT — отсутствует до внедрения</tspan></text>
+<rect x="28" y="951" width="3584" height="48" fill="#f3f5f6" stroke="#879cab" stroke-width="1.7"/>
+<text x="50" y="981.0" font-family="DejaVu Sans" font-size="18" font-weight="normal" text-anchor="start" fill="#24364a"><tspan x="50" dy="0">Преподаватель (внешний) · не участвует в операционном процессе · интерфейс не реализован</tspan></text>
+<polyline points="153.0,290 193.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="727.0,290 801.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="863.0,290 938.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="882.0" y="250" width="36" height="22" rx="4" fill="white" opacity=".96"/>
+<text x="900" y="266.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="900" dy="0">Нет</tspan></text>
+<polyline points="832,321.0 832.0,400.0" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="852.0" y="365" width="36" height="22" rx="4" fill="white" opacity=".96"/>
+<text x="870" y="381.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="870" dy="0">Да</tspan></text>
+<polyline points="755.0,445 732,445 732,750 270,750 270,335.0" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="521.5" y="712" width="141.0" height="22" rx="4" fill="white" opacity=".96"/>
+<text x="592" y="728.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="592" dy="0">Обновить заявку</tspan></text>
+<polyline points="1092.0,290 1128.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1282.0,290 1351.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1413.0,290 1485.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1449.0" y="250" width="36" height="22" rx="4" fill="white" opacity=".96"/>
+<text x="1467" y="266.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="1467" dy="0">Да</tspan></text>
+<polyline points="1382,321.0 1382,405 1015,405 1015,335.0" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1105.7" y="374" width="178.6" height="22" rx="4" fill="white" opacity=".96"/>
+<text x="1195" y="390.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="1195" dy="0">Нет: изменить выбор</tspan></text>
+<polyline points="1639.0,290 1675.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1829.0,290 1865.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="2019.0,290 2089.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="2120,259.0 2120,140 270,140 270,245.0" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1194.3" y="110" width="291.40000000000003" height="22" rx="4" fill="white" opacity=".96"/>
+<text x="1340" y="126.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="1340" dy="0">Нет: следующий вызов / ожидание</tspan></text>
+<polyline points="2151.0,290 2223.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="2167.0" y="250" width="36" height="22" rx="4" fill="white" opacity=".96"/>
+<text x="2185" y="266.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="2185" dy="0">Да</tspan></text>
+<polyline points="2377.0,290 2454.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="2485,259.0 2485.0,199.0" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="2512.0" y="205" width="36" height="22" rx="4" fill="white" opacity=".96"/>
+<text x="2530" y="221.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="2530" dy="0">Нет</tspan></text>
+<polyline points="2516.0,290 2591.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="2534.0" y="250" width="36" height="22" rx="4" fill="white" opacity=".96"/>
+<text x="2552" y="266.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="2552" dy="0">Да</tspan></text>
+<polyline points="2745.0,290 2781.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="2935.0,290 2971.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="3125.0,290 3161.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="3315.0,290 3384.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="3415,259.0 3415,145 3048,145 3048,245.0" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="3126.6" y="114" width="206.8" height="22" rx="4" fill="white" opacity=".96"/>
+<text x="3230" y="130.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="3230" dy="0">Нет: исправить / назад</tspan></text>
+<polyline points="3415,321.0 3415.0,645.0" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="3434.0" y="480" width="36" height="22" rx="4" fill="white" opacity=".96"/>
+<text x="3452" y="496.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="3452" dy="0">Да</tspan></text>
+<polyline points="3415,735.0 3415,795 270,795 270,335.0" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1816.0" y="762" width="188.0" height="22" rx="4" fill="white" opacity=".96"/>
+<text x="1910" y="778.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="1910" dy="0">Новый день → очередь</tspan></text>
+<polyline points="347.0,290 429.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="491.0,290 573.0,290" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="532.0" y="250" width="36" height="22" rx="4" fill="white" opacity=".96"/>
+<text x="550" y="266.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="550" dy="0">Да</tspan></text>
+<polyline points="460,321.0 460,640 2120,640 2120,321.0" fill="none" stroke="#354c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1102.0" y="609" width="376.0" height="22" rx="4" fill="white" opacity=".96"/>
+<text x="1290" y="625.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="1290" dy="0">Нет: проверить завершение после ожидания</tspan></text>
+<polyline points="650,349 650,335.0" fill="none" stroke="#64788a" stroke-width="1.8" stroke-dasharray="4 5" marker-end="url(#open)"/>
+<polyline points="1205,464 1205,335.0" fill="none" stroke="#64788a" stroke-width="1.8" stroke-dasharray="4 5" marker-end="url(#open)"/>
+<polyline points="1942,335.0 1942,464" fill="none" stroke="#64788a" stroke-width="1.8" stroke-dasharray="4 5" marker-end="url(#open)"/>
+<polyline points="2858,335.0 2858,464" fill="none" stroke="#64788a" stroke-width="1.8" stroke-dasharray="4 5" marker-end="url(#open)"/>
+<circle cx="132" cy="290" r="21.0" fill="#fafff9" stroke="#305b54" stroke-width="2.2"/>
+<text x="132" y="334.0" font-family="DejaVu Sans" font-size="16" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="132" dy="0">Старт</tspan></text>
+<rect x="193.0" y="245.0" width="154" height="90" rx="14" fill="#ffffff" stroke="#365875" stroke-width="2.3"/>
+<path d="M201.0 264.0 l-1 -5 q0 -2 2 -1 l3 3 v-9 q0 -2 2 -2 t2 2 v6 l2 -5 q2 -2 3 0 l-1 5 l3 -3 q2 -1 2 1 l-3 10 z" fill="none" stroke="#678197" stroke-width="1.3"/>
+<text x="270" y="280.59" font-family="DejaVu Sans" font-size="13" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="270" dy="0">Вести очередь</tspan><tspan x="270" dy="14.819999999999999">и ждать событий</tspan></text>
+<text x="270" y="326.0" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#55718a"><tspan x="270" dy="0">FR-01</tspan></text>
+<rect x="573.0" y="245.0" width="154" height="90" rx="14" fill="#ffffff" stroke="#365875" stroke-width="2.3"/>
+<path d="M581.0 264.0 l-1 -5 q0 -2 2 -1 l3 3 v-9 q0 -2 2 -2 t2 2 v6 l2 -5 q2 -2 3 0 l-1 5 l3 -3 q2 -1 2 1 l-3 10 z" fill="none" stroke="#678197" stroke-width="1.3"/>
+<text x="650" y="280.59" font-family="DejaVu Sans" font-size="13" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="650" dy="0">Прочитать заявку</tspan><tspan x="650" dy="14.819999999999999">и срок</tspan></text>
+<text x="650" y="326.0" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#55718a"><tspan x="650" dy="0">FR-01</tspan></text>
+<path d="M832 259.0 L863.0 290 L832 321.0 L801.0 290 Z" fill="#fff7df" stroke="#8b6b22" stroke-width="2.3"/>
+<path d="M822 280 L842 300 M842 280 L822 300" stroke="#8b6b22" stroke-width="3" />
+<text x="832" y="232.02" font-family="DejaVu Sans" font-size="14" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="832" dy="0">Уточнить p?</tspan><tspan x="832" dy="15.959999999999999">FR-03</tspan></text>
+<rect x="755.0" y="400.0" width="154" height="90" rx="14" fill="#ffffff" stroke="#365875" stroke-width="2.3"/>
+<path d="M763.0 419.0 l-1 -5 q0 -2 2 -1 l3 3 v-9 q0 -2 2 -2 t2 2 v6 l2 -5 q2 -2 3 0 l-1 5 l3 -3 q2 -1 2 1 l-3 10 z" fill="none" stroke="#678197" stroke-width="1.3"/>
+<text x="832" y="435.59" font-family="DejaVu Sans" font-size="13" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="832" dy="0">Запросить ответ</tspan><tspan x="832" dy="14.819999999999999">пересчитать p</tspan></text>
+<text x="832" y="481.0" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#55718a"><tspan x="832" dy="0">FR-03</tspan></text>
+<rect x="938.0" y="245.0" width="154" height="90" rx="14" fill="#ffffff" stroke="#365875" stroke-width="2.3"/>
+<path d="M946.0 264.0 l-1 -5 q0 -2 2 -1 l3 3 v-9 q0 -2 2 -2 t2 2 v6 l2 -5 q2 -2 3 0 l-1 5 l3 -3 q2 -1 2 1 l-3 10 z" fill="none" stroke="#678197" stroke-width="1.3"/>
+<text x="1015" y="280.59" font-family="DejaVu Sans" font-size="13" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="1015" dy="0">Выбрать бригаду</tspan><tspan x="1015" dy="14.819999999999999">или отказ</tspan></text>
+<text x="1015" y="326.0" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#55718a"><tspan x="1015" dy="0">FR-02</tspan></text>
+<rect x="1128.0" y="245.0" width="154" height="90" rx="14" fill="#ffffff" stroke="#365875" stroke-width="2.3"/>
+<path d="M1136.0 264.0 l-1 -5 q0 -2 2 -1 l3 3 v-9 q0 -2 2 -2 t2 2 v6 l2 -5 q2 -2 3 0 l-1 5 l3 -3 q2 -1 2 1 l-3 10 z" fill="none" stroke="#678197" stroke-width="1.3"/>
+<text x="1205" y="265.77" font-family="DejaVu Sans" font-size="13" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="1205" dy="0">Вручную</tspan><tspan x="1205" dy="14.819999999999999">проверить</tspan><tspan x="1205" dy="14.819999999999999">срок, занятость,</tspan><tspan x="1205" dy="14.819999999999999">ETA</tspan></text>
+<text x="1205" y="326.0" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#55718a"><tspan x="1205" dy="0">FR-02</tspan></text>
+<path d="M1382 259.0 L1413.0 290 L1382 321.0 L1351.0 290 Z" fill="#fff7df" stroke="#8b6b22" stroke-width="2.3"/>
+<path d="M1372 280 L1392 300 M1392 280 L1372 300" stroke="#8b6b22" stroke-width="3" />
+<text x="1382" y="240.0" font-family="DejaVu Sans" font-size="14" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="1382" dy="0">Допустимо?</tspan></text>
+<rect x="1485.0" y="245.0" width="154" height="90" rx="14" fill="#ffffff" stroke="#365875" stroke-width="2.3"/>
+<path d="M1493.0 264.0 l-1 -5 q0 -2 2 -1 l3 3 v-9 q0 -2 2 -2 t2 2 v6 l2 -5 q2 -2 3 0 l-1 5 l3 -3 q2 -1 2 1 l-3 10 z" fill="none" stroke="#678197" stroke-width="1.3"/>
+<text x="1562" y="280.59" font-family="DejaVu Sans" font-size="13" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="1562" dy="0">Записать выезд</tspan><tspan x="1562" dy="14.819999999999999">или отказ</tspan></text>
+<text x="1562" y="326.0" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#55718a"><tspan x="1562" dy="0">FR-04</tspan></text>
+<rect x="1675.0" y="245.0" width="154" height="90" rx="14" fill="#ffffff" stroke="#365875" stroke-width="2.3"/>
+<path d="M1683.0 264.0 l-1 -5 q0 -2 2 -1 l3 3 v-9 q0 -2 2 -2 t2 2 v6 l2 -5 q2 -2 3 0 l-1 5 l3 -3 q2 -1 2 1 l-3 10 z" fill="none" stroke="#678197" stroke-width="1.3"/>
+<text x="1752" y="273.18" font-family="DejaVu Sans" font-size="13" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="1752" dy="0">Вручную вести</tspan><tspan x="1752" dy="14.819999999999999">время;</tspan><tspan x="1752" dy="14.819999999999999">рассчитать исход</tspan></text>
+<text x="1752" y="326.0" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#55718a"><tspan x="1752" dy="0">FR-04</tspan></text>
+<rect x="1865.0" y="245.0" width="154" height="90" rx="14" fill="#ffffff" stroke="#365875" stroke-width="2.3"/>
+<path d="M1873.0 264.0 l-1 -5 q0 -2 2 -1 l3 3 v-9 q0 -2 2 -2 t2 2 v6 l2 -5 q2 -2 3 0 l-1 5 l3 -3 q2 -1 2 1 l-3 10 z" fill="none" stroke="#678197" stroke-width="1.3"/>
+<text x="1942" y="273.18" font-family="DejaVu Sans" font-size="13" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="1942" dy="0">Вручную</tspan><tspan x="1942" dy="14.819999999999999">записать</tspan><tspan x="1942" dy="14.819999999999999">результат и счёт</tspan></text>
+<text x="1942" y="326.0" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#55718a"><tspan x="1942" dy="0">FR-05</tspan></text>
+<path d="M2120 259.0 L2151.0 290 L2120 321.0 L2089.0 290 Z" fill="#fff7df" stroke="#8b6b22" stroke-width="2.3"/>
+<path d="M2110 280 L2130 300 M2130 280 L2110 300" stroke="#8b6b22" stroke-width="3" />
+<text x="2035" y="342.04" font-family="DejaVu Sans" font-size="14" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="2035" dy="0">Смена</tspan><tspan x="2035" dy="15.959999999999999">закончена?</tspan><tspan x="2035" dy="15.959999999999999">FR-06</tspan></text>
+<rect x="2223.0" y="245.0" width="154" height="90" rx="14" fill="#ffffff" stroke="#365875" stroke-width="2.3"/>
+<path d="M2231.0 264.0 l-1 -5 q0 -2 2 -1 l3 3 v-9 q0 -2 2 -2 t2 2 v6 l2 -5 q2 -2 3 0 l-1 5 l3 -3 q2 -1 2 1 l-3 10 z" fill="none" stroke="#678197" stroke-width="1.3"/>
+<text x="2300" y="280.59" font-family="DejaVu Sans" font-size="13" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="2300" dy="0">Подвести итог</tspan><tspan x="2300" dy="14.819999999999999">и проверить счёт</tspan></text>
+<text x="2300" y="326.0" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#55718a"><tspan x="2300" dy="0">FR-06</tspan></text>
+<path d="M2485 259.0 L2516.0 290 L2485 321.0 L2454.0 290 Z" fill="#fff7df" stroke="#8b6b22" stroke-width="2.3"/>
+<path d="M2475 280 L2495 300 M2495 280 L2475 300" stroke="#8b6b22" stroke-width="3" />
+<text x="2485" y="329.04" font-family="DejaVu Sans" font-size="14" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="2485" dy="0">Победа и есть</tspan><tspan x="2485" dy="15.959999999999999">след. смена?</tspan><tspan x="2485" dy="15.959999999999999">FR-09</tspan></text>
+<rect x="2591.0" y="245.0" width="154" height="90" rx="14" fill="#ffffff" stroke="#365875" stroke-width="2.3"/>
+<path d="M2599.0 264.0 l-1 -5 q0 -2 2 -1 l3 3 v-9 q0 -2 2 -2 t2 2 v6 l2 -5 q2 -2 3 0 l-1 5 l3 -3 q2 -1 2 1 l-3 10 z" fill="none" stroke="#678197" stroke-width="1.3"/>
+<text x="2668" y="273.18" font-family="DejaVu Sans" font-size="13" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="2668" dy="0">Выбрать</tspan><tspan x="2668" dy="14.819999999999999">допустимых</tspan><tspan x="2668" dy="14.819999999999999">родителей и веса</tspan></text>
+<text x="2668" y="326.0" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#55718a"><tspan x="2668" dy="0">FR-07</tspan></text>
+<rect x="2781.0" y="245.0" width="154" height="90" rx="14" fill="#ffffff" stroke="#365875" stroke-width="2.3"/>
+<path d="M2789.0 264.0 l-1 -5 q0 -2 2 -1 l3 3 v-9 q0 -2 2 -2 t2 2 v6 l2 -5 q2 -2 3 0 l-1 5 l3 -3 q2 -1 2 1 l-3 10 z" fill="none" stroke="#678197" stroke-width="1.3"/>
+<text x="2858" y="273.18" font-family="DejaVu Sans" font-size="13" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="2858" dy="0">Вручную создать</tspan><tspan x="2858" dy="14.819999999999999">3,</tspan><tspan x="2858" dy="14.819999999999999">оценить 9</tspan></text>
+<text x="2858" y="326.0" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#55718a"><tspan x="2858" dy="0">FR-07</tspan></text>
+<rect x="2971.0" y="245.0" width="154" height="90" rx="14" fill="#ffffff" stroke="#365875" stroke-width="2.3"/>
+<path d="M2979.0 264.0 l-1 -5 q0 -2 2 -1 l3 3 v-9 q0 -2 2 -2 t2 2 v6 l2 -5 q2 -2 3 0 l-1 5 l3 -3 q2 -1 2 1 l-3 10 z" fill="none" stroke="#678197" stroke-width="1.3"/>
+<text x="3048" y="280.59" font-family="DejaVu Sans" font-size="13" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="3048" dy="0">Сохранить 6,</tspan><tspan x="3048" dy="14.819999999999999">назначить 3</tspan></text>
+<text x="3048" y="326.0" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#55718a"><tspan x="3048" dy="0">FR-08</tspan></text>
+<rect x="3161.0" y="245.0" width="154" height="90" rx="14" fill="#ffffff" stroke="#365875" stroke-width="2.3"/>
+<path d="M3169.0 264.0 l-1 -5 q0 -2 2 -1 l3 3 v-9 q0 -2 2 -2 t2 2 v6 l2 -5 q2 -2 3 0 l-1 5 l3 -3 q2 -1 2 1 l-3 10 z" fill="none" stroke="#678197" stroke-width="1.3"/>
+<text x="3238" y="273.18" font-family="DejaVu Sans" font-size="13" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="3238" dy="0">Перепроверить</tspan><tspan x="3238" dy="14.819999999999999">архив</tspan><tspan x="3238" dy="14.819999999999999">и назначения</tspan></text>
+<text x="3238" y="326.0" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#55718a"><tspan x="3238" dy="0">FR-08</tspan></text>
+<path d="M3415 259.0 L3446.0 290 L3415 321.0 L3384.0 290 Z" fill="#fff7df" stroke="#8b6b22" stroke-width="2.3"/>
+<path d="M3405 280 L3425 300 M3425 280 L3405 300" stroke="#8b6b22" stroke-width="3" />
+<text x="3520" y="289.02" font-family="DejaVu Sans" font-size="14" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="3520" dy="0">Всё</tspan><tspan x="3520" dy="15.959999999999999">допустимо?</tspan></text>
+<rect x="3338.0" y="645.0" width="154" height="90" rx="14" fill="#ffffff" stroke="#365875" stroke-width="2.3"/>
+<path d="M3346.0 664.0 l-1 -5 q0 -2 2 -1 l3 3 v-9 q0 -2 2 -2 t2 2 v6 l2 -5 q2 -2 3 0 l-1 5 l3 -3 q2 -1 2 1 l-3 10 z" fill="none" stroke="#678197" stroke-width="1.3"/>
+<text x="3415" y="673.18" font-family="DejaVu Sans" font-size="13" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="3415" dy="0">Открыть новый</tspan><tspan x="3415" dy="14.819999999999999">день</tspan><tspan x="3415" dy="14.819999999999999">с новым архивом</tspan></text>
+<text x="3415" y="726.0" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#55718a"><tspan x="3415" dy="0">FR-09</tspan></text>
+<circle cx="2485" cy="178" r="21.0" fill="#fafff9" stroke="#305b54" stroke-width="5"/>
+<text x="2520" y="184.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="start" fill="#24364a"><tspan x="2520" dy="0">Кампания завершена</tspan></text>
+<path d="M460 259.0 L491.0 290 L460 321.0 L429.0 290 Z" fill="#fff7df" stroke="#8b6b22" stroke-width="2.3"/>
+<path d="M450 280 L470 300 M470 280 L450 300" stroke="#8b6b22" stroke-width="3" />
+<text x="460" y="224.04" font-family="DejaVu Sans" font-size="14" font-weight="bold" text-anchor="middle" fill="#24364a"><tspan x="460" dy="0">Есть открытая</tspan><tspan x="460" dy="15.959999999999999">заявка?</tspan><tspan x="460" dy="15.959999999999999">FR-01</tspan></text>
+<path d="M631 349 H657 L669 361 V401 H631 Z M657 349 V361 H669" fill="#fff" stroke="#648195" stroke-width="1.8"/>
+<text x="650" y="413.02" font-family="DejaVu Sans" font-size="14" font-weight="normal" text-anchor="middle" fill="#24364a"><tspan x="650" dy="0">Карточка: p, срок,</tspan><tspan x="650" dy="15.959999999999999">компетенция</tspan></text>
+<path d="M1186 464 H1212 L1224 476 V516 H1186 Z M1212 464 V476 H1224" fill="#fff" stroke="#648195" stroke-width="1.8"/>
+<text x="1205" y="528.02" font-family="DejaVu Sans" font-size="14" font-weight="normal" text-anchor="middle" fill="#24364a"><tspan x="1205" dy="0">Экипажи, ETA,</tspan><tspan x="1205" dy="15.959999999999999">доступность</tspan></text>
+<path d="M1923 464 H1949 L1961 476 V516 H1923 Z M1949 464 V476 H1961" fill="#fff" stroke="#648195" stroke-width="1.8"/>
+<text x="1942" y="528.02" font-family="DejaVu Sans" font-size="14" font-weight="normal" text-anchor="middle" fill="#24364a"><tspan x="1942" dy="0">Журнал и счёт</tspan><tspan x="1942" dy="15.959999999999999">(данные смены)</tspan></text>
+<path d="M2839 464 H2865 L2877 476 V516 H2839 Z M2865 464 V476 H2877" fill="#fff" stroke="#648195" stroke-width="1.8"/>
+<text x="2858" y="528.02" font-family="DejaVu Sans" font-size="14" font-weight="normal" text-anchor="middle" fill="#24364a"><tspan x="2858" dy="0">Архив и оценки F</tspan><tspan x="2858" dy="15.959999999999999">(9 кандидатов)</tspan></text>
+<text x="32" y="1030.0" font-family="DejaVu Sans" font-size="17" font-weight="normal" text-anchor="start" fill="#54708a"><tspan x="32" dy="0">BPMN 2.0  |  Пиктограммы задач: пользователь · сервис · ручная · X — исключающий шлюз · пунктир — связь данных. Данные в памяти/ручном журнале, не БД.</tspan></text>
+</svg>

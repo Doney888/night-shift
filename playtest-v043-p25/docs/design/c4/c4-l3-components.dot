@@ -1,0 +1,30 @@
+digraph C4 {
+ graph [rankdir=TB, bgcolor="white", fontname="DejaVu Sans", fontsize=18, labelloc=t, label="C4 · Уровень 3. Компоненты клиентского приложения P2.5\nВсе связи внутри браузерного процесса: вызовы функций и объекты TypeScript/JavaScript", pad=0.33, nodesep=0.55, ranksep=0.95, compound=true, splines=polyline, newrank=true];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#245581", penwidth=1.4, margin="0.16,0.11"];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#526675", arrowsize=0.70, penwidth=1.25];
+ user [fillcolor="#154D76",fontcolor=white,label="Игрок / преподаватель\n[Person]"];
+ subgraph cluster_client {
+ label="Клиентское веб-приложение [Container: HTML / JS bundle]"; labeljust="r"; fontname="DejaVu Sans"; fontsize=12; style="rounded,dashed"; color="#245581"; penwidth=1.55; margin=22;
+ main [fillcolor="#DBEAF3",label="main.ts\n[Component: UI и координация]\nDOM, Phaser, события, таймер,\nархив, назначения, переход смен\nFR-01–06, FR-09"];
+ engine [fillcolor="#E9F1F7",label="engine.ts — Shift\n[Component: симуляция]\nЗаявки и статус экипажа, сроки,\np, исходы, журнал, экономика\nFR-01–06, FR-09"];
+ labui [fillcolor="#E9F1F7",label="labUI.ts\n[Component: UI лаборатории]\nПредпросмотр родителей, веса,\nотбор 6, установка 3\nFR-07–08"];
+ narrative [fillcolor="#E9F1F7",label="narrative.ts\n[Component: атмосфера]\nРадио, реплики, звуковые\nсигналы, сводка кампании\nFR-05–06"];
+ cityfx [fillcolor="#E9F1F7",label="cityfx.ts\n[Component: карта]\nГрафическое оформление,\nмаршруты и городские эффекты\nFR-01–02"];
+ roads [fillcolor="#E9F1F7",label="roads.ts\n[Component: маршрутная сеть]\nnodes, route(), traffic\nFR-02"];
+ lab [fillcolor="#E9F1F7",label="lab.ts\n[Component: математическое ядро]\nsolve(), operationDuration(),\noffspringDetails(), gradeChip(), labTrials()\nFR-02, FR-04, FR-07"];
+ {rank=same;cityfx;engine;labui;narrative}
+ cityfx -> engine -> labui -> narrative [style=invis,weight=10];
+ {rank=same;roads;lab}
+ main -> engine [label="send, ask, preview, tick,\nрезультаты и новый Shift [JS]"];
+ main -> labui [label="openLab(архив, слоты, ...)\ncallback: новый архив/ID [JS]"];
+ main -> cityfx [label="drawCity(состояние карты)\n[JS / Phaser]"];
+ main -> narrative [label="attach, observe, report,\ndispatched [JS]"];
+ main:w -> roads:w [label="nodes: карта [JS]", constraint=false];
+ main:e -> lab:e [label="initial, solve, operationDuration\n[JS: предпросмотр]",constraint=false];
+ engine -> roads [label="route, nodes\n[JS: путь и ETA]"];
+ engine -> lab [label="solve, operationDuration\n[JS: протокол и время]"];
+ labui -> lab [label="offspringDetails, labTrials,\ngradeChip, solve [JS]"];
+ cityfx -> roads [label="traffic\n[JS: графические маршруты]"];
+ }
+ user -> main [label="клики / клавиши, экран\n[DOM / браузер]"];
+}
