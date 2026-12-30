@@ -1,0 +1,96 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NIGHT SHIFT · Prototype P2.7 — первый этап</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080f18;color:#e5eeef;font:15px/1.4 "Segoe UI",sans-serif;--a:#ffc556;--b:#81e5d5;overflow:hidden}body,main{height:100dvh;display:flex;flex-direction:column}main{height:auto;flex:1;min-height:0;position:relative;overflow:hidden}header,footer,nav,.line{display:flex;align-items:center;gap:14px}header,footer{padding:0 1.6vw;background:#0c151e;border-bottom:1px solid #485159;height:58px}footer{height:40px;border-top:1px solid #334351;font:13px Consolas,monospace;color:#b7c8d3}strong{color:var(--a);font:italic 900 clamp(17px,2.1vw,34px) Arial;letter-spacing:-1px;border-right:1px solid #47505a;padding-right:2vw}b{color:var(--a)}small,label{font: bold 12px Consolas,monospace;letter-spacing:1px;color:var(--b)}.end{margin-left:auto}#world{position:absolute;inset:0;cursor:grab;touch-action:none}#world:active{cursor:grabbing}button{background:#101c27;color:inherit;padding:9px 12px;font:600 14px "Segoe UI";border:1px solid #40515d;cursor:pointer}button:hover,button:focus-visible,.sel{border-color:var(--a);color:var(--a);background:#2b251c}button:focus-visible{outline:2px solid #fff1be;outline-offset:2px}button:disabled{opacity:.55;cursor:auto}nav{position:absolute;bottom:16px;left:18px;gap:4px}nav button{height:40px;min-width:42px}#pins button{position:absolute;transform:translate(-50%,-100%);box-shadow:0 3px 9px #030711aa;border-left:4px solid var(--b);padding:6px 10px;white-space:nowrap}#pins button:after{content:"";position:absolute;top:100%;left:46%;border:6px solid transparent;border-top-color:currentColor}#pins .urgent{border-color:#ff784f;background:#411b19;color:#fff1df}#pins .move{color:var(--a);border-color:var(--a)}
+aside{position:absolute;right:14px;top:14px;max-height:calc(100% - 28px);overflow:auto;width:min(340px,42vw);padding:18px;background:#0a131df7;border:1px solid #45606d;border-top:4px solid var(--a);box-shadow:0 10px 40px #0008}aside:empty{display:none}body.lab-active>header,body.lab-active>footer{display:none}aside.laboratory{inset:0;width:100%;max-height:100%;padding:0;border:0;z-index:10}.collapse{float:right;margin:-4px 0 5px 8px;font-size:12px}aside.callout{z-index:5;width:min(340px,calc(100% - 20px));max-height:calc(100% - 20px);border-top-color:#ff8651}#call-link{position:absolute;height:2px;background:#ff8651;transform-origin:left center;pointer-events:none;z-index:2;box-shadow:0 0 6px #ff8651}#call-link[hidden]{display:none}h2{margin:5px 0;font-size:25px}p{margin:9px 0}hr{border:0;border-top:1px solid #364551;margin:12px 0}.wide{width:100%;text-align:left;margin:3px 0;display:flex;justify-content:space-between}.cta{background:var(--a);color:#15161a;font-weight:800;width:100%;margin:8px 0;text-transform:uppercase}#map{width:166px;height:94px;position:absolute;bottom:16px;right:18px;border:1px solid #97adb9;cursor:crosshair;background:#101a21}#status{font:bold 14px Consolas,monospace;color:var(--b)}#ticker{font-variant-numeric:tabular-nums}#help{pointer-events:none}header button{padding:6px 10px}.muted{color:#9fb4c0;font-size:13px}#pins button:first-child{z-index:1}
+@media(max-height:850px){aside.callout{padding:10px 12px;font-size:13px;line-height:1.25}aside.callout h2{font-size:20px;white-space:nowrap;margin:3px 0}aside.callout p{margin:5px 0}aside.callout hr{margin:6px 0}aside.callout button{padding:5px 8px;font-size:12px}aside.callout .wide{margin:2px 0}aside.callout .cta{margin:5px 0}aside.callout .muted{font-size:12px;line-height:1.2}aside.callout .collapse{font-size:11px;padding:4px 6px;margin:0 0 2px 5px}}
+@media(max-width:850px){.extra{display:none}header,footer{gap:6px}aside{width:min(335px,56vw)}#map{width:115px;height:65px}button{font-size:12px;padding:6px}body{font-size:13px}nav{left:4px;bottom:5px}nav button{min-width:29px}}@media(max-width:540px){aside{width:94vw;max-height:62%;top:auto;bottom:5px;right:3vw}#map{display:none}header{height:48px}header span:not(#status){display:none}footer{font-size:11px}}
+#note{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#crew-legend{position:absolute;left:16px;bottom:48px;font-size:11px;background:#0a131de8;padding:2px 6px;pointer-events:none}#crew-legend span:nth-child(1){color:#ffc556}#crew-legend span:nth-child(2){color:#82e6d3}#crew-legend span:nth-child(3){color:#e78bc1}#crew-status{max-width:min(420px,55vw);line-height:1.35;position:absolute;left:16px;bottom:66px;background:#0a131de8;border:1px solid #40515d;padding:8px 10px;font-size:12px;pointer-events:none}#crew-status:empty{display:none}.result-card{padding:8px;margin:6px 0;background:#1a2931;border-left:3px solid var(--b)}.result-card p{margin:4px 0;border:0;padding:0}.log summary{cursor:pointer;color:var(--b);padding:8px 0}#incoming{position:absolute;left:16px;top:14px;width:225px;max-height:50%;overflow:auto;background:#0a131de8;border:1px solid #40515d;padding:10px;box-shadow:0 8px 25px #0007}#incoming:empty{display:none}.list-head,.row,.partners{display:flex;gap:5px;align-items:center}.list-head span{margin-left:auto;color:#ffc556}.incoming-call{display:flex;justify-content:space-between;text-align:left;width:100%;margin-top:5px;border-left:3px solid #ff8651}.incoming-call.repeat-call{border-left-color:#ffc556}.incoming-call em{display:block;font-size:11px;color:#9fb4c0;font-style:normal}.incoming-call b{white-space:nowrap;font:13px Consolas,monospace}.deadline,.answer{background:#263337;padding:8px;margin:8px 0}.partners{flex-wrap:wrap;margin:5px 0}.partners button{font-size:12px}.log{max-height:36vh;overflow:auto;font-size:12px;color:#b7c8d3}.log p{padding-bottom:5px;border-bottom:1px solid #293b46}#speed{display:flex;gap:2px}#speed button{padding:5px}#reserve{font-size:12px}@media(max-width:850px){#incoming{width:170px;left:5px;top:5px}#reserve{display:none}}
+aside.callout .forecast{margin:10px 0;padding:9px 10px;background:#152630;border:1px solid #4d6c76;border-left:3px solid var(--b);line-height:1.35}.forecast>div{margin:5px 0}.forecast strong{font:700 13px Consolas,monospace;color:#ffe0a0;letter-spacing:0;border:0;padding:0}.forecast small{display:block;color:#abc0c8;font:12px/1.35 "Segoe UI",sans-serif;letter-spacing:0;margin-top:7px}.result-card>summary{list-style:none}.result-card>summary::-webkit-details-marker{display:none}.result-card>summary:before{content:"＋ ";color:var(--a)}.result-card[open]>summary:before{content:"− "}
+aside.callout .call-actions{position:sticky;bottom:-14px;margin:8px -14px -14px;padding:8px 14px 12px;background:linear-gradient(180deg,#0a131de8,#0a131d 20%);border-top:1px solid #40515d;z-index:2}.call-actions .cta{margin:0 0 5px;padding:8px}.call-actions .row{justify-content:space-between}.call-actions .row button{flex:1}
+@media(min-width:851px) and (max-width:1360px){header,footer{padding-left:12px;padding-right:12px;gap:9px}strong{padding-right:12px}aside{width:min(360px,37vw);right:10px;top:10px;max-height:calc(100% - 20px);padding:14px}aside.callout{width:min(390px,39vw);max-height:calc(100% - 20px);padding:12px 14px}aside.callout h2{font-size:22px}#incoming{width:clamp(190px,21vw,225px);left:10px;top:10px;max-height:42%}#crew-status{max-width:min(380px,48vw);bottom:62px}nav{left:10px;bottom:10px}#map{right:10px;bottom:10px}}
+@media(min-width:851px) and (max-height:780px){aside.callout{overflow:auto}#crew-status{max-width:340px;max-height:90px;overflow:hidden}#incoming{max-height:38%}.forecast{font-size:12px}}
+.queue-legend{font-size:11px;line-height:1.25;color:#a8bec8;margin:5px 0}.incoming-call .queue-data{color:#dce7e9;white-space:normal;margin-top:3px}.incoming-call span{min-width:0}.incoming-call b{font-variant-numeric:tabular-nums}.mobile-queue{display:none}#dispatch-rules,.mobile-queue{margin:8px 0;border:1px solid #40515d;padding:7px 8px;font-size:12px;line-height:1.35;color:#c5d5db}#dispatch-rules summary,.mobile-queue summary{cursor:pointer;color:var(--b);font-weight:600}#dispatch-rules p{margin:6px 0}.mobile-queue ul{list-style:none;padding:0;margin:6px 0}.mobile-queue li{padding:5px 0;border-bottom:1px solid #334351}.mobile-queue li:last-child{border:0}@media(max-width:540px){.mobile-queue{display:block}}
+
+/* Dispatcher console: controls occupy a distinct non-overlapping dock, and
+   the card's action strip lives outside its scrollable content. */
+button{font-family:"Segoe UI",Arial,sans-serif}
+main.call-active #world{right:min(505px,40vw)}
+aside.callout{width:min(490px,40vw);padding:0;max-height:calc(100% - 28px);display:flex;flex-direction:column;overflow:hidden}
+.call-body{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#65818e #12202b;scrollbar-gutter:stable;padding:13px 15px;outline-offset:-3px}
+.call-body:focus-visible,summary:focus-visible{outline:2px solid #fff1be}
+#call-title:focus{outline:none}
+aside.callout .call-actions{position:static;flex:none;margin:0;padding:9px 14px 12px;background:#0a131d;border-top:2px solid #526472}
+.dispatch-confirm{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;margin-bottom:6px;color:#c5d5db;font-variant-numeric:tabular-nums}
+.crew-builder{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:9px 0}
+.crew-builder label{display:block;margin-bottom:4px}
+.crew-builder .wide,.crew-builder .partners button{height:auto;min-height:29px;font-size:12px;padding:5px 8px;line-height:1.2}
+.crew-builder .partners{display:grid;gap:4px;margin:3px 0}.crew-builder .partners button{text-align:left}
+.crew-builder .sel{box-shadow:inset 3px 0 0 var(--a);border-color:var(--a)}
+.crew-builder .sel:after{content:"✓";margin-left:4px}
+.crew-builder .wide span:empty{display:none}
+.crew-facts{margin-bottom:3px}
+#map-dock{position:absolute;left:16px;bottom:14px;max-width:calc(100% - 32px);display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none}
+#map-dock nav{position:static;pointer-events:auto;background:#0a131ded;padding:3px;border:1px solid #40515d;gap:4px;flex-wrap:wrap}
+#map-dock #crew-status{position:static;max-width:min(420px,55vw);padding:7px 10px;overflow:visible;max-height:none;line-height:1.4;background:#0a131df7}
+#map-dock #crew-legend{display:none}
+.crew-state b{font-weight:700}.crew-0 b{color:#ffc556}.crew-1 b{color:#82e6d3}.crew-2 b{color:#e78bc1}.crew-3 b{color:#fff1be}
+main.call-active #map{right:calc(min(490px,40vw) + 32px);bottom:14px}
+#incoming .incoming-call.sel{box-shadow:inset 3px 0 0 var(--a)}
+#incoming .incoming-call:focus-visible{outline-offset:-2px}
+@media(min-width:851px) and (max-height:850px){
+ aside.callout{max-height:calc(100% - 20px)}
+ .call-body{padding:9px 12px} .crew-builder{gap:8px;margin:6px 0}
+ aside.callout h2{white-space:normal}
+ aside.callout .forecast{margin:6px 0;padding:7px;line-height:1.25}
+ .forecast>div{margin:3px 0}
+ .call-body .deadline{margin:5px 0;padding:6px}
+ .call-body .muted{line-height:1.25}
+ #map-dock{bottom:10px;left:10px}
+ #map-dock nav button{height:34px;padding:5px 8px;min-width:32px}
+ #map-dock #crew-status{max-width:320px}
+}
+@media(max-width:850px){aside.callout{width:min(390px,56vw)}main.call-active #world{right:0}main.call-active #map{display:none}#map-dock{left:5px;bottom:5px}#map-dock #crew-status{max-width:39vw}}
+@media(max-width:540px){aside.callout{width:94vw;max-height:65%;right:3vw;padding:0;top:auto}#map-dock{bottom:5px}main.call-active #map-dock{display:none}.crew-builder{gap:6px}.call-body{padding:10px}.dispatch-confirm{font-size:11px}}
+.intro-goal{border-left:3px solid var(--a);background:#152630;padding:8px 10px}.intro-steps{list-style:none;padding:0;counter-reset:step;margin:12px 0}.intro-steps li{counter-increment:step;position:relative;padding:8px 0 8px 34px;border-top:1px solid #364551}.intro-steps li:before{content:"0" counter(step);position:absolute;left:0;top:10px;font:700 13px Consolas,monospace;color:var(--b)}.intro-steps span{display:block;color:#c5d5db;font-size:13px}.intro-guide{font-size:13px;color:#c5d5db;border-top:1px solid #40515d;padding:8px 0}.intro-guide summary{cursor:pointer;color:var(--b)}
+.context-jump{font-size:12px;margin:3px 0;color:var(--b);padding:4px 8px}.scroll-hint{font:11px/1.2 Consolas,monospace;color:#a8bec8;margin:0 0 5px}#call-context:empty{display:none}#call-context:focus{outline:2px solid #fff1be;outline-offset:1px}
+.call-inquiry{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.call-inquiry .context-jump{margin:0}.call-inquiry .answer{width:100%}.crew-facts{line-height:1.28}.call-body .scroll-hint{margin:0}
+@media(min-width:851px) and (max-height:850px){.call-body .crew-builder .wide,.call-body .crew-builder .partners button{min-height:26px;padding:4px 7px}.call-body .crew-builder{gap:7px}.call-body .partners{gap:2px}.call-body .crew-facts{margin:4px 0}.call-body .forecast small{font-size:11px;line-height:1.2}}
+/* P2.5 atmosphere: low-footprint radio strip and campaign summary. */
+#radio-shell{display:flex;align-items:center;gap:12px;min-height:31px;padding:3px 1.6vw;background:#101b24;border-top:1px solid #263947;color:#b8d0d5;font:12px/1.35 Consolas,monospace}
+#radio-shell .radio-label{font-size:10px;letter-spacing:1px;color:#91aaa9;white-space:nowrap;display:flex;align-items:center;gap:6px}
+#radio-shell .radio-label:before{content:"";width:6px;height:6px;border-radius:50%;background:#76d1bd;box-shadow:0 0 5px #76d18c77}
+#radio-line{min-width:0;flex:1;display:flex;gap:7px;align-items:baseline}
+#radio-line b{color:#8fddc8;white-space:nowrap;border:0;padding:0}
+#radio-line span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#radio-line[data-tone=alert] b{color:#ffc380}
+#radio-sound{white-space:nowrap;font:11px Consolas,monospace;padding:4px 8px;line-height:1;border:1px solid #40515d;background:#131f2a}
+#radio-sound[aria-pressed=true]{color:#8fddc8;border-color:#76d1bd}
+body.lab-active>#radio-shell{display:none}
+.radio-report{border-top:1px solid #40515d;border-bottom:1px solid #40515d;padding:8px 0;margin:10px 0}
+.radio-report>p{margin:4px 0;font-size:13px;color:#b8cacf}
+.campaign-count{display:flex;align-items:baseline;gap:8px;margin:6px 0}
+.campaign-count b{font:700 23px Consolas,monospace;color:#e5efee}
+.campaign-count span{font-size:12px;color:#abc0c8}
+.campaign-bar{display:flex;gap:2px;height:8px;margin:3px 0 8px;border:1px solid #40515d;background:#10202c}
+.campaign-bar [data-outcome],.campaign-metrics li:before{background:#677586}
+.campaign-bar [data-outcome=resolved],.campaign-metrics li[data-outcome=resolved]:before{background:#81e5d5}
+.campaign-bar [data-outcome=stabilized],.campaign-metrics li[data-outcome=stabilized]:before{background:#ffc556}
+.campaign-bar [data-outcome=unresolved],.campaign-metrics li[data-outcome=unresolved]:before{background:#ff8651}
+.campaign-bar [data-outcome=unprocessed],.campaign-metrics li[data-outcome=unprocessed]:before{background:#b96c8c}
+.campaign-metrics{padding:0;margin:0;list-style:none;font:12px/1.35 Consolas,monospace}
+.campaign-metrics li{display:flex;align-items:center;gap:5px;margin:3px 0}
+.campaign-metrics li:before{content:"";width:6px;height:6px;display:inline-block}
+.campaign-metrics li b{margin-left:auto;color:#e5efee}
+.campaign-shifts{display:grid;gap:4px;margin:8px 0}
+.campaign-shift{display:flex;gap:7px;justify-content:space-between;padding:6px;background:#1a2931;font-size:11px;color:#bed0d6}
+.campaign-shift b{white-space:nowrap;color:#c4e7e1}
+.campaign-finances{font-size:12px}
+@media(max-width:540px){#radio-shell{gap:7px;padding:3px 7px;min-height:31px}#radio-shell .radio-label{display:none}#radio-line{font-size:11px}}
+</style>
+<header><strong>NIGHT SHIFT</strong><span id="district">СЕВЕР　/　01</span><small class="extra">ДИСПЕТЧЕРСКАЯ</small><span class="end" id="status"></span><div id="speed"><button data-speed="1">×1</button><button data-speed="2">×2</button><button data-speed="4">×4</button></div><button id="pause">Ⅱ Пауза</button><button id="reset">↻ Сначала</button></header>
+<main><div id="world"></div><div id="pins"></div><div id="incoming"></div><div id="call-link" hidden></div><canvas id="map" width="332" height="188" title="Перейти к точке"></canvas><section id="map-dock" aria-label="Экипажи и карта"><div id="crew-status"></div><div id="crew-legend" aria-label="Цвета экипажа"><span>● Антон</span> <span>● Павел</span> <span>● Вера</span></div><nav><button id="minus">−</button><button id="plus">+</button><button id="home">Обзор</button><button id="track">Экипаж</button><button id="journal">Журнал</button><button id="reserve">⚡ Резерв $200</button></nav></section><aside></aside></main>
+<!-- P2.5 atmosphere -->
+<section id="radio-shell" aria-label="Радио диспетчерской"><span class="radio-label">ЭФИР</span><div id="radio-line" role="status" aria-live="polite" aria-atomic="true"><b>Дежурная частота</b><span>«База на связи. Ожидаем начало смены»</span></div><button id="radio-sound" type="button" aria-pressed="false" title="Включить звуковые сигналы" aria-label="Звуковые сигналы">Звук выкл.</button></section>
+<footer><b id="ticker"></b><span id="note"></span><span class="end extra" id="help">Перетаскивание · карта　 /　 Колесо · масштаб　 /　 Пробел · пауза</span></footer>
+<script>/*GAME*/</script></html>
+

@@ -1,0 +1,23 @@
+{
+  "name": "night-city",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run check && npm run build && node --test *.test.mjs && playwright test",
+    "build": "node build.mjs",
+    "check": "tsc --noEmit --skipLibCheck --allowImportingTsExtensions --target es2022 --moduleResolution bundler --module esnext main.ts roads.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2",
+    "typescript": "5.9"
+  }
+}

@@ -1,0 +1,56 @@
+import { test, expect } from '@playwright/test';
+import { build } from 'esbuild';
+
+let bundle;
+test.beforeAll(async()=>{
+  const result=await build({entryPoints:['labUI.ts'],bundle:true,format:'iife',globalName:'Lab',write:false});
+  bundle=result.outputFiles[0].text;
+});
+test('I0 explains actual implant tradeoffs and fixed-trial installation changes without altering scores or choices',async({page})=>{
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.setContent('<div id="root"></div>');
+  await page.addScriptTag({content:bundle});
+  await page.evaluate(()=>{
+    window.saved=null;
+    Lab.openLab(document.querySelector('#root'),[],['NS-01','NS-02','NS-03'],1,(archive,ids)=>window.saved={archive,ids});
+  });
+  const genes=page.locator('details[data-persist=genes]');
+  await genes.locator('summary').click();
+  await expect(genes).toContainText('не деньги');
+  await expect(genes).toContainText('35% защиты');
+  await expect(genes).toContainText('быстрый по генам чип может работать дольше');
+  await page.locator('#nsLabNext').click();
+  const cheap=page.locator('details[data-persist=trial-NS-01]');
+  const expensive=page.locator('details[data-persist=trial-NS-02]');
+  const hot=page.locator('details[data-persist=trial-NS-05]');
+  await cheap.locator('summary').click();
+  await expensive.locator('summary').click();
+  await hot.locator('summary').click();
+  await expect(cheap.locator('[data-trial-breakdown="2"]')).toBeVisible();
+  await expect(cheap.locator('[data-trial-breakdown="2"]')).toContainText('D 60.8 (цена −5) · сброс 60.');
+  await expect(expensive.locator('[data-trial-breakdown="2"]')).toContainText('D 53.8 (цена −12) · сброс 60.');
+  await expect(hot.locator('[data-trial-breakdown="1"]')).toContainText('60 − 12 (темп) + 20 (перегрев) + 0 (без профиля) = 68 с. Нагрев 5/0.');
+  await expect(hot.locator('[data-trial-breakdown="3"]')).toContainText('60 − 12 (темп) + 20 (перегрев) + 28 (без профиля) = 96 с. Нагрев 6/0.');
+  await expect(page.locator('[data-trial-summary=NS-01]').locator('xpath=ancestor::tr').locator('td').nth(5)).toHaveText('0.4667');
+  await expect(page.locator('[data-trial-summary=NS-05]').locator('xpath=ancestor::tr').locator('td').nth(5)).toHaveText('0.4750');
+  const priorBreakdown=await hot.locator('[data-trial-breakdown="1"]').innerText();
+  await page.locator('[data-weight="0"]').fill('0.4');
+  await page.locator('[data-weight="1"]').fill('0.45');
+  await page.locator('#nsLabRun').click();
+  await expect(hot).toHaveAttribute('open','');
+  expect(await hot.locator('[data-trial-breakdown="1"]').innerText()).toBe(priorBreakdown);
+  await page.locator('#nsLabNext').click();
+  await expect(page.locator('[data-install-comparison="0"]')).toHaveCount(0);
+  await page.locator('[data-install="0"]').selectOption('NS-05');
+  const comparison=page.locator('[data-install-comparison="0"]');
+  await expect(comparison).toBeVisible();
+  await expect(comparison).toContainText('защита 63.3% → 71.7%; работа 208 → 212 с; перегрев 0 из 3 → 3 из 3. Это не прогноз выезда.');
+  await page.locator('[data-install="0"]').selectOption('NS-01');
+  await expect(comparison).toHaveCount(0);
+  await page.locator('[data-install="0"]').selectOption('NS-05');
+  await expect(page.locator('#nsLabSave')).toBeEnabled();
+  await page.locator('#nsLabSave').click();
+  expect(await page.evaluate(()=>window.saved.ids)).toEqual(['NS-05','NS-02','NS-03']);
+  expect(await page.evaluate(()=>window.saved.archive.length)).toBe(6);
+  expect(errors).toEqual([]);
+});
